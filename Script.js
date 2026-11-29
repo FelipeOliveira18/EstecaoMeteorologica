@@ -5,20 +5,19 @@ const FIREBASE_PATH = "/leitura_atual.json";
 
 const INTERVALO = 5000;
 
-// Localizacao da estacao meteorologica
-
-import {LeafletMap, TileLayer, Marker} from 'leaflet';
+// LOCALIZACAO DA ESTACAO METEOROLOGICA
 
 const lat = -23.51627504090242;
 const lon = -46.68987125262201;
 
-const map = new LeafletMap('map').setView([lat, lon], 15);
+const map = L.map('map').setView([lat, lon], 15);
 
-new TileLayer('https://openstreetmap.org{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
 }).addTo(map);
 
-new Marker([lat, lon]).addTo(map)
+L.marker([lat, lon])
+    .addTo(map)
     .bindPopup('Estação Meteorológica ESP32')
     .openPopup();
 
