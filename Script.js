@@ -5,10 +5,25 @@ const FIREBASE_PATH = "/leitura_atual.json";
 
 const INTERVALO = 5000;
 
+// Localizacao da estacao meteorologica
 
-// ==========================================
+import {LeafletMap, TileLayer, Marker} from 'leaflet';
+
+const lat = -23.51627504090242;
+const lon = -46.68987125262201;
+
+const map = new LeafletMap('map').setView([lat, lon], 15);
+
+new TileLayer('https://openstreetmap.org{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
+}).addTo(map);
+
+new Marker([lat, lon]).addTo(map)
+    .bindPopup('Estação Meteorológica ESP32')
+    .openPopup();
+
 // FUNCOES AUXILIARES
-// ==========================================
+
 
 function elemento(id) {
     return document.getElementById(id);
@@ -74,9 +89,9 @@ function primeiroValorValido(...valores) {
 }
 
 
-// ==========================================
+
 // STATUS DA CONEXAO
-// ==========================================
+
 
 function atualizarConexao(estado, mensagem) {
 
@@ -97,9 +112,9 @@ function atualizarConexao(estado, mensagem) {
 }
 
 
-// ==========================================
+
 // IDENTIFICAR CONDICAO AMBIENTAL
-// ==========================================
+
 
 function estimarCondicao(temperatura, umidade) {
 
@@ -139,9 +154,9 @@ function estimarCondicao(temperatura, umidade) {
 }
 
 
-// ==========================================
+
 // MOSTRAR DADOS DOS SENSORES
-// ==========================================
+
 
 function mostrarDados(dados) {
 
@@ -220,9 +235,9 @@ function mostrarDados(dados) {
     );
 
 
-    // ======================================
+
     // BARRA DE UMIDADE
-    // ======================================
+
 
     const barra = elemento("barraUmidade");
 
@@ -238,9 +253,8 @@ function mostrarDados(dados) {
     }
 
 
-    // ======================================
     // ESTADO DIGITAL DO MQ135
-    // ======================================
+ 
 
     const digital = numeroValido(
         dados.mq135_digital
@@ -291,9 +305,9 @@ function mostrarDados(dados) {
     }
 
 
-    // ======================================
+
     // INFORMACOES DO SISTEMA
-    // ======================================
+
 
     atualizarTexto(
         "ultimoUpdate",
@@ -318,9 +332,9 @@ function mostrarDados(dados) {
 }
 
 
-// ==========================================
+
 // BUSCAR DADOS NO FIREBASE
-// ==========================================
+
 
 async function buscarDados() {
 
@@ -404,9 +418,9 @@ async function buscarDados() {
 }
 
 
-// ==========================================
+
 // BOTAO RECARREGAR
-// ==========================================
+
 
 const botaoAtualizar = elemento("recarregar");
 
@@ -420,9 +434,9 @@ if (botaoAtualizar) {
 }
 
 
-// ==========================================
+
 // INICIALIZACAO AUTOMATICA
-// ==========================================
+
 
 buscarDados();
 
